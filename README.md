@@ -1,5 +1,11 @@
 # Parallax.js
 
+[![npm version](https://img.shields.io/npm/v/@abhilashsahoo/parallax.svg)](https://www.npmjs.com/package/@abhilashsahoo/parallax)
+[![npm downloads](https://img.shields.io/npm/dm/@abhilashsahoo/parallax.svg)](https://www.npmjs.com/package/@abhilashsahoo/parallax)
+[![license](https://img.shields.io/github/license/abhilashsahoo/parallax.svg)](https://github.com/abhilashsahoo/parallax/blob/main/LICENSE)
+[![GitHub issues](https://img.shields.io/github/issues/abhilashsahoo/parallax.svg)](https://github.com/abhilashsahoo/parallax/issues)
+[![GitHub stars](https://img.shields.io/github/stars/abhilashsahoo/parallax.svg)](https://github.com/abhilashsahoo/parallax)
+
 Parallax scrolling effect — works with **vanilla JS**, **Node**, **React**, **jQuery**, or any JS environment.
 
 **Author:** Abhilash Sahoo  
