@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parallax.js — Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --color-bg: #0c0c0f;
+      --color-surface: #16161a;
+      --color-muted: #71717a;
+      --color-text: #fafafa;
+      --color-accent: #a78bfa;
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Outfit', system-ui, sans-serif;
+      --overlay: rgba(0, 0, 0, 0.45);
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; font-size: clamp(14px, 2vw, 18px); }
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: 1rem;
+      font-weight: 400;
+      background: var(--color-bg);
+      color: var(--color-text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .parallax-window {
+      min-height: 100vh;
+      background: transparent;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .parallax-window::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--overlay);
+      pointer-events: none;
+    }
+
+    .section-content {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: clamp(2rem, 5vw, 4rem) clamp(1.5rem, 4vw, 3rem);
+      max-width: min(720px, 90vw);
+    }
+
+    .section-content .label {
+      font-family: var(--font-body);
+      font-size: clamp(0.8rem, 1.8vw, 1rem);
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--color-accent);
+      margin-bottom: clamp(0.5rem, 1.5vw, 1rem);
+    }
+
+    .section-content h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2.75rem, 8vw, 5.5rem);
+      font-weight: 600;
+      margin: 0 0 clamp(0.75rem, 2vw, 1.25rem);
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+
+    .section-content p {
+      font-size: clamp(1.125rem, 2.2vw, 1.5rem);
+      font-weight: 300;
+      color: rgba(255, 255, 255, 0.9);
+      margin: 0;
+      line-height: 1.65;
+    }
+
+    .filler {
+      min-height: 70vh;
+      background: var(--color-surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(3rem, 8vw, 6rem) clamp(1.5rem, 4vw, 3rem);
+      text-align: center;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .filler-inner {
+      max-width: min(600px, 88vw);
+    }
+
+    .filler .num {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 8vw, 4.5rem);
+      font-weight: 400;
+      color: var(--color-muted);
+      margin-bottom: clamp(0.5rem, 1.5vw, 1rem);
+      opacity: 0.7;
+    }
+
+    .filler p {
+      font-size: clamp(1.1rem, 2vw, 1.4rem);
+      color: var(--color-muted);
+      margin: 0;
+      font-weight: 400;
+      line-height: 1.65;
+    }
+
+    footer {
+      background: var(--color-bg);
+      color: var(--color-muted);
+      text-align: center;
+      padding: clamp(2.5rem, 6vw, 4rem) clamp(1.5rem, 4vw, 3rem);
+      font-size: clamp(0.95rem, 1.8vw, 1.1rem);
+      font-weight: 400;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    footer .brand {
+      font-family: var(--font-display);
+      font-size: clamp(1.35rem, 3vw, 1.75rem);
+      color: var(--color-text);
+      margin-bottom: 0.35rem;
+    }
+
+    footer a {
+      color: var(--color-accent);
+      text-decoration: none;
+    }
+
+    footer a:hover { text-decoration: underline; }
+    footer .attribution { margin-top: clamp(0.75rem, 2vw, 1.25rem); font-size: clamp(0.8rem, 1.5vw, 0.95rem); opacity: 0.8; }
+
+    code {
+      font-family: var(--font-body);
+      font-size: clamp(0.85em, 1.5vw, 1em);
+      padding: 0.2em 0.5em;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="parallax-window" data-parallax="scroll" data-image-src="images/mountains.jpg" data-speed="0.3">
+    <div class="section-content">
+      <div class="label">Scroll</div>
+      <h2>Mountains</h2>
+      <p>High-resolution backgrounds with a subtle parallax effect as you scroll.</p>
+    </div>
+  </div>
+
+  <div class="filler">
+    <div class="filler-inner">
+      <div class="num">01</div>
+      <p>Content between parallax sections. Each block can hold copy, cards, or anything you need.</p>
+    </div>
+  </div>
+
+  <div class="parallax-window" data-parallax="scroll" data-image-src="images/lake.jpg" data-speed="0.2">
+    <div class="section-content">
+      <div class="label">Speed</div>
+      <h2>Lake</h2>
+      <p>Control the effect with <code>data-speed</code> — lower values move the image slower.</p>
+    </div>
+  </div>
+
+  <div class="filler">
+    <div class="filler-inner">
+      <div class="num">02</div>
+      <p>Lightweight jQuery plugin. No build step, no framework required.</p>
+    </div>
+  </div>
+
+  <div class="parallax-window" data-parallax="scroll" data-image-src="images/nature.jpg" data-speed="0.4">
+    <div class="section-content">
+      <div class="label">Nature</div>
+      <h2>Depth</h2>
+      <p>Parallax.js by Abhilash Sahoo. Simple, fast, and easy to drop into any project.</p>
+    </div>
+  </div>
+
+  <div class="filler">
+    <div class="filler-inner">
+      <div class="num">03</div>
+      <p>Use data attributes or JavaScript to configure image, position, and speed.</p>
+    </div>
+  </div>
+
+  <div class="parallax-window" data-parallax="scroll" data-image-src="images/forest.jpg" data-speed="0.25">
+    <div class="section-content">
+      <div class="label">Forest</div>
+      <h2>Imagery</h2>
+      <p>Demo images are stored locally in the <code>images</code> folder — replace with your own.</p>
+    </div>
+  </div>
+
+  <div class="filler">
+    <div class="filler-inner">
+      <div class="num">04</div>
+      <p>Works with any image. Optimize for your layout; 1920px width is a good default.</p>
+    </div>
+  </div>
+
+  <div class="parallax-window" data-parallax="scroll" data-image-src="images/landscape.jpg" data-speed="0.35">
+    <div class="section-content">
+      <div class="label">Landscape</div>
+      <h2>Explore</h2>
+      <p>Open the repo, tweak the options, and build something you like.</p>
+    </div>
+  </div>
+
+  <footer>
+    <p class="brand">Parallax.js</p>
+    <p>&copy; Abhilash Sahoo</p>
+    <p><a href="https://github.com/abhilashsahoo/parallax">github.com/abhilashsahoo/parallax</a></p>
+    <p class="attribution">Demo imagery from Unsplash.</p>
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="../parallax.js"></script>
+</body>
+</html>
