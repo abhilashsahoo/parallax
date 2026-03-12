@@ -1,40 +1,80 @@
 # Parallax.js
 
-Simple parallax scrolling effect implemented as a jQuery plugin.
+Parallax scrolling effect — works with **vanilla JS**, **Node**, **React**, **jQuery**, or any JS environment.
 
 **Author:** Abhilash Sahoo  
 **Repository:** [github.com/abhilashsahoo/parallax](https://github.com/abhilashsahoo/parallax)
 
-## Setup
+## Install
 
-Download or clone the repo, then include the script after jQuery (compatible with jQuery >= 1.7):
-
-```html
-<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-<script src="parallax.js"></script>
+```bash
+npm install @abhilashsahoo/parallax
 ```
+
+jQuery is **optional**. Install it only if you want to use the jQuery API (`$.fn.parallax`).
+
+---
 
 ## Usage
 
-Use `<!DOCTYPE html>` at the top of your document.
+### Vanilla JS / Any framework
 
-### Via data attributes
+Pass a DOM element and options. No jQuery required.
 
-Add `data-parallax="scroll"` and set the image with `data-image-src`:
+```javascript
+import { init, destroy } from '@abhilashsahoo/parallax';
 
-```html
-<div class="parallax-window" data-parallax="scroll" data-image-src="/path/to/image.jpg"></div>
+const el = document.querySelector('.parallax-window');
+init(el, { imageSrc: '/path/to/image.jpg', speed: 0.3 });
+
+// Later: destroy(el);
 ```
 
-### Via JavaScript
+### React
+
+Use a ref and `useEffect`:
+
+```jsx
+import { useRef, useEffect } from 'react';
+import { init, destroy } from '@abhilashsahoo/parallax';
+
+function ParallaxSection({ imageSrc, speed = 0.2 }) {
+  const ref = useRef(null);
+
+  useEffect(() => {
+    if (!ref.current) return;
+    init(ref.current, { imageSrc, speed });
+    return () => destroy(ref.current);
+  }, [imageSrc, speed]);
+
+  return <div ref={ref} className="parallax-window" style={{ minHeight: '100vh', background: 'transparent' }} />;
+}
+```
+
+### jQuery
+
+If jQuery is present, the plugin is attached automatically:
 
 ```javascript
 $('.parallax-window').parallax({ imageSrc: '/path/to/image.jpg' });
 ```
 
-### Styling
+### Browser script tag (no build)
 
-Parallax elements and layers below them should be transparent. Give the container a minimum height:
+Include the script; jQuery is optional. Elements with `data-parallax="scroll"` are initialised automatically.
+
+```html
+<script src="parallax.js"></script>
+<!-- Optional: <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script> -->
+
+<div class="parallax-window" data-parallax="scroll" data-image-src="/path/to/image.jpg"></div>
+```
+
+---
+
+## Styling
+
+Parallax elements must be transparent so the effect is visible. Give the container a minimum height:
 
 ```css
 .parallax-window {
@@ -43,33 +83,29 @@ Parallax elements and layers below them should be transparent. Give the containe
 }
 ```
 
-### Dynamic pages
-
-If the DOM changes after init, refresh the effect:
-
-```javascript
-jQuery(window).trigger('resize').trigger('scroll');
-```
+---
 
 ## Options
 
-| Option        | Type    | Default   | Description |
-|---------------|---------|-----------|-------------|
-| imageSrc      | string  | null      | Path to the parallax image. |
-| naturalWidth  | number  | auto      | Natural image width (optional). |
-| naturalHeight | number  | auto      | Natural image height (optional). |
-| position      | string  | center center | Like CSS background-position (e.g. `top left`, `50px 0`). |
-| positionX     | string  | center    | Horizontal position. |
-| positionY     | string  | center    | Vertical position. |
-| speed         | float   | 0.2       | Parallax speed (0 = fixed, 1 = same as scroll). |
-| zIndex        | number  | -100      | z-index of the mirror element. |
-| bleed         | number  | 0         | Extra pixels above/below to hide scroll jitter. |
-| iosFix        | boolean | true      | Use static background on iOS. |
-| androidFix    | boolean | true      | Use static background on Android. |
-| overScrollFix | boolean | false     | Fix over-scroll in Safari. |
-| mirrorContainer | string | 'body'    | Container for the mirror element. |
+| Option          | Type    | Default   | Description |
+|-----------------|---------|-----------|-------------|
+| imageSrc        | string  | null      | Path to the parallax image. |
+| naturalWidth    | number  | auto      | Image width (optional). |
+| naturalHeight   | number  | auto      | Image height (optional). |
+| position        | string  | center center | Like CSS background-position. |
+| positionX       | string  | center    | Horizontal position. |
+| positionY       | string  | center    | Vertical position. |
+| speed           | float   | 0.2       | Parallax speed (0 = fixed, 1 = same as scroll). |
+| zIndex          | number  | -100      | z-index of the mirror element. |
+| bleed           | number  | 0         | Extra pixels to hide scroll jitter. |
+| iosFix          | boolean | true      | Static background on iOS. |
+| androidFix      | boolean | true      | Static background on Android. |
+| overScrollFix   | boolean | false     | Fix over-scroll in Safari. |
+| mirrorContainer | string  | 'body'    | Selector for the mirror container. |
 
-Data attributes: use `data-image-src`, `data-speed`, `data-z-index`, etc. (camelCase becomes kebab-case).
+Data attributes: `data-image-src`, `data-speed`, `data-z-index`, etc. (camelCase → kebab-case).
+
+---
 
 ## License
 
